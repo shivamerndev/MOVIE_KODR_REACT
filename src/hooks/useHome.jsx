@@ -1,42 +1,33 @@
-import axios from '../utils/axios';
-import { useEffect, useState } from 'react'
+import { getPoster, getTrending } from '../apis/home.service'
+import { useQuery } from '@tanstack/react-query'
+import { useDispatch, useSelector } from 'react-redux'
+import { setShowSideNav, setShowTopNav } from '../redux/reducers/navSlice'
+import { useEffect } from 'react'
 
 const useHome = () => {
 
-    let [poster, setPoster] = useState(null)
-    let [trending, setTrending] = useState([])
-    let [category, setCategory] = useState('all')
+    const dispatch = useDispatch()
+    let category = useSelector((state) => state.category.category)
 
-    const getPoster = async () => {
-        try {
-            let d = await axios.get(`/trending/all/day`)
-            let resultArr = d.data.results
-            let randomArrNumber = Math.floor(Math.random() * resultArr.length) // .tofixed()se bhi kar sakte hai.
-            setPoster(resultArr[randomArrNumber])
-        } catch (error) {
-            console.log(error);
-        }
-    }
+    const { data: trendingData, isLoading } = useQuery({
+        queryKey: ['trending', category],
+        queryFn: () => getTrending(category),
+        staleTime: 1000 * 60 * 5,
+    })
 
-
-    const getTrending = async () => {
-        try {
-            let d = await axios.get(`/trending/${category}/day`)
-            let resultArr = d.data.results;
-            setTrending(resultArr)
-        } catch (error) {
-            console.log(error);
-        }
-    }
-
+    const { data: poster } = useQuery({
+        queryKey: ['poster'],
+        queryFn: getPoster
+    })
 
     useEffect(() => {
-        getTrending();
-        !poster && getPoster();
-    }, [category])
+        if (!isLoading) {
+            dispatch(setShowSideNav(true))
+            dispatch(setShowTopNav(true))
+        }
+    }, [isLoading, dispatch])
 
-
-    return { poster, trending, setCategory }
+    return { poster, trendingData, isLoading }
 }
 
 export default useHome

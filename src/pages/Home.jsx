@@ -3,14 +3,13 @@ import useHome from "../hooks/useHome"
 
 const Home = () => {
 
-  const { poster, trending, setCategory } = useHome()
+  const { poster, trendingData, isLoading } = useHome()
 
   document.title = 'KODR | HOME';
-
-  return poster ? <div className=' overflow-y-auto w-full h-full text-white'>
+  return isLoading ? <Loader img='/loading_ps.gif' /> : <div className=' overflow-y-auto w-full h-full text-white'>
     <Header data={poster} />
-    <HorizontalCards data={trending} fonts='semibold' title='trending' func={(e) => setCategory(e.target.value)} />
-  </div> : <Loader img='/loading_ps.gif' />
+    <HorizontalCards data={trendingData} title='trending' />
+  </div>
 }
 
 export default Home;

@@ -46,12 +46,14 @@ const TvShows = () => {
 
     return (tvshows.length > 0 ?
         <div className=' w-full px-8 py-1 h-fit' >
-            <div className='flex items-center justify-around '>
+            
+            {/* <div className='flex items-center justify-around '>
                 <h1 className='  whitespace-nowrap capitalize text-2xl font-semibold text-gray-400 '>
                     <i onClick={() => navigate(-1)} className="ri-arrow-left-line cursor-pointer mr-4 hover:text-rose-500"></i>
                     Tv shows <span className='text-xs text-gray-300'>{category}</span></h1>
                 <DropDown title='tv shows' options={['popular', 'top_rated', 'on_the_air', 'airing_today']} func={(e) => setCategory(e.target.value)} />
-            </div>
+            </div> */}
+
             <InfiniteScroll
                 dataLength={tvshows.length}
                 next={getTv}

@@ -169,13 +169,12 @@ const TvDetail = () => {
         <hr className="text-gray-500 mt-12 " />
         {info.detail.seasons && <HorizontalCards
           eps='EPs : '
-          fonts="bold"
+      
           title="Seasons"
           data={info.detail.seasons}
         />}
 
         <HorizontalCards
-          fonts="bold"
           title="Recommended & Similar stuff"
           data={info.recommendation || info.similar}
         />

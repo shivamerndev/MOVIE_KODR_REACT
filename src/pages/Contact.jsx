@@ -1,4 +1,4 @@
-const Contact = () => <div className="w-full flex flex-col items-center justify-center py-20 bg-black text-white">
+const Contact = () => <div className="w-full flex flex-col items-center justify-center py-20 text-white">
     <h1 className="text-5xl font-bold mb-10 tracking-wide">Follow Me</h1>
     <div className="flex gap-10 text-lg font-medium">
         <a href="https://github.com/shivamerndev" className="px-6 py-3 border border-gray-600 rounded-lg hover:bg-purple-200 hover:text-black transition-all duration-300">
